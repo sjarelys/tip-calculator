@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tip Calculator</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 100px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            margin: 8px;
+            border: none;
+            background: black;
+            color: white;
+            cursor: pointer;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Tip Calculator</h1>
+
+    <input id="bill" placeholder="Enter bill amount">
+
+    <br>
+
+    <button onclick="calculate(0.15)">15%</button>
+    <button onclick="calculate(0.18)">18%</button>
+    <button onclick="calculate(0.20)">20%</button>
+
+    <h2 id="result"></h2>
+
+    <script>
+        function calculate(percent) {
+            let bill = parseFloat(document.getElementById("bill").value);
+
+            if (isNaN(bill)) {
+                document.getElementById("result").innerText = "Please enter a valid number.";
+                return;
+            }
+
+            let tip = bill * percent;
+            let total = bill + tip;
+
+            document.getElementById("result").innerText =
+                "Tip: $" + tip.toFixed(2) + " | Total: $" + total.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
